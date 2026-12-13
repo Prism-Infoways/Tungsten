@@ -238,3 +238,47 @@
   /* A read-only searchable select looks like the other read-only fields (grey, not faded white). */
   .ts-wrapper.tw-ts.disabled .ts-control { @apply cursor-not-allowed bg-gray-50 text-gray-500 opacity-100 dark:bg-transparent dark:text-gray-400 !important; }
 }
+
+/* View pages (no infolist): the read-only form reads like a details list, not a set of greyed-out boxes.
+   The form gets .tw-view; tungsten.js puts "—" in empty values. */
+@layer components {
+  .tw-view :is([data-field], .tw-placeholder) { @apply gap-y-1; }
+  .tw-view .tw-label { @apply text-[0.8125rem] font-normal text-gray-500 dark:text-gray-400; }
+  .tw-view :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=hidden]):not([type=file]), textarea, select) {
+    @apply min-h-0 cursor-default rounded-none bg-transparent px-0 py-0.5 text-sm font-medium text-gray-950 opacity-100 shadow-none ring-0
+      dark:bg-transparent dark:text-white !important;
+    -webkit-text-fill-color: currentColor; background-image: none !important; resize: none; appearance: none;
+  }
+  .tw-view :is(input, textarea)::placeholder { @apply text-gray-400 dark:text-gray-500; -webkit-text-fill-color: currentColor; }
+  .tw-view textarea { field-sizing: content; min-height: 0 !important; }
+  /* the ring box around inputs with a prefix, suffix or eye button */
+  .tw-view div[class~="ring-1"]:has(> input:disabled, > textarea:disabled) { @apply min-h-0 rounded-none bg-transparent shadow-none ring-0 dark:bg-transparent !important; }
+  .tw-view div[class~="ring-1"]:has(> input:disabled) > div:not(:has(input)) { @apply border-0 px-0 pe-1 font-medium text-gray-950 dark:text-white !important; }
+  .tw-view div[class~="ring-1"]:has(> input:disabled) > div svg { @apply hidden; }
+  .tw-view div[class~="ring-1"]:has(> input:disabled) > button { @apply hidden; }
+  /* searchable selects and tag inputs */
+  .tw-view .ts-wrapper.tw-ts.disabled .ts-control {
+    @apply min-h-0 cursor-default rounded-none bg-transparent p-0 py-0.5 font-medium text-gray-950 shadow-none ring-0 dark:bg-transparent dark:text-white !important;
+    background-image: none !important;
+  }
+  .tw-view .ts-wrapper.tw-ts.disabled .ts-control input { @apply hidden; }
+  .tw-view .ts-wrapper.tw-ts .item .remove { @apply hidden !important; }
+  /* rich editor: just the text */
+  .tw-view trix-toolbar { @apply hidden; }
+  .tw-view trix-editor.tw-trix { @apply min-h-0 p-0; }
+  .tw-view .tw-rich-static { @apply rounded-none bg-transparent p-0 text-gray-950 ring-0 dark:bg-transparent dark:text-white; }
+  /* pill buttons: only the picked option, as a plain badge */
+  .tw-view [role=radiogroup], .tw-view [role=group] { @apply bg-transparent p-0 shadow-none ring-0 dark:bg-transparent; }
+  .tw-view [role=radiogroup] > label:has(input:not(:checked)), .tw-view [role=group] > label:has(input:not(:checked)) { @apply hidden; }
+  .tw-view [role=radiogroup] > label, .tw-view [role=group] > label { @apply cursor-default opacity-100; }
+  .tw-view [data-field] label:has(> input[type=radio]:not(:checked)) { @apply hidden; }
+  .tw-view [data-field] label > input[type=radio] { @apply hidden; }
+  /* nothing to read in a password box, and edit tips don't help here */
+  .tw-view [data-field]:has(input[type=password]) { @apply hidden; }
+  .tw-view [data-field] > p:not([data-error]) { @apply hidden; }
+  .tw-view :has(> trix-editor) { @apply rounded-none shadow-none ring-0 !important; }
+  /* each value sits on a thin line, like a details list */
+  .tw-view .tw-card :is([data-field], .tw-placeholder) { @apply border-b border-gray-950/[0.06] pb-3 dark:border-white/[0.06]; }
+  .tw-view .tw-card [data-field] [data-field], .tw-view .tw-card [data-field]:has([data-field]) { @apply border-0 pb-0; }
+  .tw-view table [data-field], .tw-view .tw-card [data-field]:has(table) { @apply border-0 pb-0; }
+}

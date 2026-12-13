@@ -4,9 +4,20 @@
 {% set subheading = 'Manage your account details and password.' %}
 {% set breadcrumbs = [(__('Profile'), None)] %}
 {% include "tungsten/components/page-header.html" %}
+<section class="tw-card mb-6 flex min-w-0 flex-wrap items-center gap-4 p-5 sm:p-6" data-tw-ui="profile-summary">
+  {{ ui.avatar(user_name, user_avatar, 'h-16 w-16', 'text-lg') }}
+  <div class="min-w-0 flex-1">
+    <h2 class="truncate text-lg font-semibold tracking-tight text-gray-950 dark:text-white">{{ user_name }}</h2>
+    <p class="truncate text-sm text-gray-500 dark:text-gray-400">{{ user.email if user and user.email is defined else '' }}</p>
+  </div>
+  <div class="flex flex-wrap items-center gap-2">
+    {% if user_role %}{{ ui.badge(user_role, 'gray', 'shield') }}{% endif %}
+    {% if two_factor is not none %}{{ ui.badge(__('2FA on') if two_factor else __('2FA off'), 'success' if two_factor else 'warning', 'shield-check' if two_factor else 'shield-alert') }}{% endif %}
+  </div>
+</section>
 {% if two_factor is not none %}
 <div class="tw-card mb-6 flex flex-wrap items-center gap-4 p-5">
-  <span class="flex h-11 w-11 items-center justify-center rounded-xl {{ colors.pick(colors.SOFT_ICON, 'success' if two_factor else 'warning') }}">{{ icon('shield-check' if two_factor else 'shield-alert', 'h-5 w-5') }}</span>
+  <span class="flex h-11 w-11 items-center justify-center tw-icon-tile tw-icon-tile-plain {{ 'text-success-600 dark:text-success-400' if two_factor else 'text-warning-600 dark:text-warning-400' }}">{{ icon('shield-check' if two_factor else 'shield-alert', 'h-5 w-5') }}</span>
   <div class="flex-1">
     <p class="font-semibold text-gray-950 dark:text-white">{{ __('Two-factor authentication') }}</p>
     <p class="text-sm text-gray-500 dark:text-gray-400">{{ __('On — a code from your phone is needed to sign in.') if two_factor else __('Off — add a second step to protect your account.') }}</p>
@@ -16,7 +27,7 @@
 {% endif %}
 {% if pending_email %}
 <div class="tw-card mb-6 flex flex-wrap items-center gap-4 p-5">
-  <span class="flex h-11 w-11 items-center justify-center rounded-xl {{ colors.SOFT_ICON.warning }}">{{ icon('mail', 'h-5 w-5') }}</span>
+  <span class="flex h-11 w-11 items-center justify-center tw-icon-tile tw-icon-tile-plain text-warning-600 dark:text-warning-400">{{ icon('mail', 'h-5 w-5') }}</span>
   <div class="flex-1">
     <p class="font-semibold text-gray-950 dark:text-white">{{ __('Confirm your new email') }}</p>
     <p class="text-sm text-gray-500 dark:text-gray-400">{{ __('We sent a link to :email. Your email changes once you open it.', email=pending_email) }}</p>
@@ -29,7 +40,7 @@
 {% endif %}
 {% if api_tokens %}
 <div class="tw-card mb-6 flex flex-wrap items-center gap-4 p-5">
-  <span class="flex h-11 w-11 items-center justify-center rounded-xl {{ colors.SOFT_ICON.primary }}">{{ icon('key-round', 'h-5 w-5') }}</span>
+  <span class="flex h-11 w-11 items-center justify-center tw-icon-tile tw-icon-tile-plain text-gray-600 dark:text-gray-300">{{ icon('key-round', 'h-5 w-5') }}</span>
   <div class="flex-1">
     <p class="font-semibold text-gray-950 dark:text-white">{{ __('API tokens') }}</p>
     <p class="text-sm text-gray-500 dark:text-gray-400">{{ __('Let other apps and scripts use the API as you.') }}</p>

@@ -1,14 +1,24 @@
 {% extends "tungsten/layout/app.html" if user else "tungsten/layout/auth.html" %}
 {% import "tungsten/components/ui.html" as ui %}
+{% set error_icon = {401: 'lock', 403: 'shield-x', 404: 'file-question', 419: 'clock', 429: 'timer', 500: 'server-crash', 503: 'wrench'}.get(status | int, 'circle-alert') if status is number or (status | string).isdigit() else 'circle-alert' %}
 {% block content %}
-<div class="tw-card mx-auto mt-10 max-w-lg">
-  {% call ui.empty_state(status ~ ' — ' ~ title, message, 'circle-alert') %}
-    {{ ui.button(__('Back to dashboard'), 'primary', 'arrow-left', panel.url()) }}
-  {% endcall %}
-</div>
+<section class="tw-card mx-auto mt-6 max-w-xl px-6 py-12 text-center sm:mt-12 sm:px-10" data-tw-ui="error-page">
+  <span class="tw-icon-tile tw-icon-tile-plain mx-auto h-12 w-12 text-gray-500 dark:text-gray-400">{{ icon(error_icon, 'h-6 w-6') }}</span>
+  <p class="mt-6 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-gray-500 dark:text-gray-400">{{ __('Error') }} {{ status }}</p>
+  <h1 class="mt-2 text-2xl font-semibold tracking-tight text-gray-950 sm:text-3xl dark:text-white">{{ title }}</h1>
+  {% if message %}<p class="mx-auto mt-3 max-w-md text-sm text-gray-500 dark:text-gray-400">{{ message }}</p>{% endif %}
+  <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+    {{ ui.button('Go back', 'gray', 'arrow-left', attrs_='onclick="history.back()"') }}
+    {{ ui.button('Back to dashboard', 'primary', 'layout-dashboard', panel.url()) }}
+  </div>
+</section>
 {% endblock %}
 {% block auth %}
-<h1 class="text-2xl font-bold">{{ status }} — {{ title }}</h1>
-<p class="mt-2 text-gray-500">{{ message }}</p>
-<a href="{{ panel.url('login') }}" class="mt-6 inline-block {{ colors.LINK.primary }}">{{ __('Go to sign in') }}</a>
+<div class="text-center" data-tw-ui="error-page">
+  <span class="tw-icon-tile tw-icon-tile-plain mx-auto h-12 w-12 text-gray-500 dark:text-gray-400">{{ icon(error_icon, 'h-6 w-6') }}</span>
+  <p class="mt-6 text-[0.6875rem] font-semibold uppercase tracking-[0.08em] text-gray-500 dark:text-gray-400">{{ __('Error') }} {{ status }}</p>
+  <h1 class="mt-2 text-2xl font-semibold tracking-tight">{{ title }}</h1>
+  {% if message %}<p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ message }}</p>{% endif %}
+  <a href="{{ panel.url('login') }}" class="mt-6 {{ ui.button_classes('primary') }}">{{ icon('log-in', 'h-4 w-4') }}<span>{{ __('Go to sign in') }}</span></a>
+</div>
 {% endblock %}

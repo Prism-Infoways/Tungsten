@@ -382,9 +382,6 @@ tw-btn {{ sizes.get(size, sizes.md) }} {{ colors.pick(colors.BUTTON, color) }}
 {% set filled = variant in ('brand', 'dark') %}
 <section class="relative flex h-full flex-col justify-between gap-5 overflow-hidden p-6 sm:p-7 {{ 'tw-card-brand' if variant == 'brand' else ('tw-card-dark' if variant == 'dark' else 'tw-card bg-[var(--tw-banner-bg)] ring-[var(--tw-banner-ring)] dark:bg-gray-900 dark:ring-white/[0.08]') }}"
          {% if variant == 'soft' %}style="--tw-banner-bg: {{ colors.css_rgb(color, 100) }}; --tw-banner-ring: {{ colors.css_rgb(color, 200) }}"{% endif %}>
-  <svg class="pointer-events-none absolute -end-10 top-1/2 h-64 w-64 -translate-y-1/2 rtl:-scale-x-100 {{ 'text-white/[0.09]' if filled else 'text-gray-950/[0.07] dark:text-white/[0.07]' }}" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
-    {% for r in (28, 48, 68, 88) %}<circle cx="100" cy="100" r="{{ r }}"/>{% endfor %}
-  </svg>
   <div class="relative max-w-lg">
     {% if eyebrow %}<span class="mb-3 inline-flex rounded-md px-2 py-0.5 text-[0.6875rem] font-semibold uppercase tracking-[0.06em] {{ 'bg-white/15 text-white' if filled else 'bg-white/80 text-gray-800 ring-1 ring-inset ring-gray-950/[0.06] dark:bg-white/10 dark:text-gray-200 dark:ring-white/10' }}">{{ eyebrow }}</span>{% endif %}
     <h3 class="text-lg font-semibold tracking-[-0.015em] sm:text-xl {{ 'text-white' if filled else 'text-gray-950 dark:text-white' }}">{{ heading }}</h3>
