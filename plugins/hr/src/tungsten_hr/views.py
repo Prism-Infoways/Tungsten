@@ -10,7 +10,6 @@ from markupsafe import Markup, escape
 from .models import Employee
 from .service import ATTENDANCE_STATUSES, leave_balance, month_summary
 
-_BOX = "border:1px solid rgba(127,127,127,.25);border-radius:10px;padding:10px 12px"
 
 
 def _num(value: float | None) -> str:
@@ -23,21 +22,20 @@ def balance_html(db: Any, employee: Employee | None, year: int | None = None) ->
         return Markup("")
     rows = leave_balance(db, employee, year)
     if not rows:
-        return Markup('<p style="margin:0;opacity:.7">No leave types yet. Add them under HR, Leave types.</p>')
-    out = ['<div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">']
+        return Markup('<p class="text-sm text-gray-500 dark:text-gray-400">No leave types yet. Add them under HR, Leave types.</p>')
+    out = ['<div class="grid gap-2.5" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">']
     for row in rows:
         allowed, used = row["allowed"], row["used"]
         width = min(100, round(used / allowed * 100)) if allowed else 0
         color = "#dc2626" if row["left"] is not None and row["left"] <= 0 else "#16a34a"
-        waiting = (f'<div style="font-size:12px;color:#d97706">{_num(row["pending"])} waiting</div>'
+        waiting = (f'<div class="mt-0.5 text-xs text-warning-600 dark:text-warning-400">{_num(row["pending"])} waiting</div>'
                    if row["pending"] else "")
         out.append(
-            f'<div style="{_BOX}"><div style="font-size:13px;opacity:.75">{escape(row["name"])}</div>'
-            f'<div style="font-size:22px;font-weight:600">{_num(row["left"])}'
-            f' <span style="font-size:13px;font-weight:400;opacity:.7">left</span></div>'
-            f'<div style="height:6px;border-radius:99px;background:rgba(127,127,127,.2);overflow:hidden;margin:6px 0">'
-            f'<span style="display:block;height:100%;width:{width}%;background:{color}"></span></div>'
-            f'<div style="font-size:12px;opacity:.75">{_num(used)} used of {_num(allowed)}</div>{waiting}</div>')
+            f'<div class="tw-well p-3"><div class="text-xs text-gray-500 dark:text-gray-400">{escape(row["name"])}</div>'
+            f'<div class="tw-figure mt-1 text-xl">{_num(row["left"])}'
+            f' <span class="text-xs font-normal text-gray-500 dark:text-gray-400">left</span></div>'
+            f'<span class="tw-track mt-1 mb-2"><span class="tw-track-bar" style="width:{width}%;background:{color}"></span></span>'
+            f'<div class="text-xs text-gray-500 dark:text-gray-400">{_num(used)} used of {_num(allowed)}</div>{waiting}</div>')
     out.append("</div>")
     return Markup("".join(out))
 
@@ -50,10 +48,10 @@ def month_html(db: Any, employee: Employee | None, day: dt.date | None = None) -
     summary = month_summary(db, employee, day.year, day.month)
     cells = [(label, summary.get(key, 0)) for key, (label, _) in ATTENDANCE_STATUSES.items()]
     cells += [("Late", summary["late"]), ("Hours", summary["hours"])]
-    out = [f'<div style="font-size:13px;opacity:.75;margin-bottom:6px">{day:%B %Y}</div>',
-           '<div style="display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(110px,1fr))">']
+    out = [f'<div class="mb-2 text-xs text-gray-500 dark:text-gray-400">{day:%B %Y}</div>',
+           '<div class="grid gap-2" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr))">']
     for label, value in cells:
-        out.append(f'<div style="{_BOX}"><div style="font-size:12px;opacity:.75">{escape(label)}</div>'
-                   f'<div style="font-size:18px;font-weight:600">{value:g}</div></div>')
+        out.append(f'<div class="tw-well p-3"><div class="text-xs text-gray-500 dark:text-gray-400">{escape(label)}</div>'
+                   f'<div class="tw-figure mt-1 text-lg">{value:g}</div></div>')
     out.append("</div>")
     return Markup("".join(out))

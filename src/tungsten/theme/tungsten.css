@@ -274,7 +274,7 @@
   .tw-view [data-field] label:has(> input[type=radio]:not(:checked)) { @apply hidden; }
   .tw-view [data-field] label > input[type=radio] { @apply hidden; }
   /* nothing to read in a password box, and edit tips don't help here */
-  .tw-view [data-field]:has(input[type=password]) { @apply hidden; }
+  .tw-view [data-field]:has(input[type=password]), .tw-view div:has(> [data-field]:only-child input[type=password]) { @apply hidden; }
   .tw-view [data-field] > p:not([data-error]) { @apply hidden; }
   .tw-view :has(> trix-editor) { @apply rounded-none shadow-none ring-0 !important; }
   /* each value sits on a thin line, like a details list */

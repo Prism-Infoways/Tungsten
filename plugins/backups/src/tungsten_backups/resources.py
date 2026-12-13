@@ -142,8 +142,8 @@ def details(record: Backup) -> Markup:
         rows.append(("Skipped files", ", ".join(info["skipped"]) + (f" and {more} more" if more > 0 else "")))
     body = "".join(
         f'<div style="display:grid;grid-template-columns:9rem 1fr;gap:.75rem;padding:.5rem 0;'
-        f'border-bottom:1px solid rgba(127,127,127,.15)"><div style="opacity:.65">{escape(k)}</div>'
-        f'<div style="word-break:break-all">{escape(v)}</div></div>' for k, v in rows)
+        f'border-bottom:1px solid rgba(127,127,127,.15)"><div class="text-gray-500 dark:text-gray-400">{escape(k)}</div>'
+        f'<div class="font-medium text-gray-950 dark:text-white" style="word-break:break-all">{escape(v)}</div></div>' for k, v in rows)
     return Markup(f"<div>{body}</div>")
 
 

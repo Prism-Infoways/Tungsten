@@ -2,6 +2,17 @@
 
 All notable changes to Tungsten (`tungsten-admin`) and its official plugins. Newest first.
 
+## 2026-12-13 · design pass: the whole panel on the UI kit (next release)
+
+Every screen was checked against the UI kit in light mode, dark mode and on a phone, and the ones that still looked different were moved onto it.
+
+- **View pages read like a details list.** A resource with no infolist used to show its form greyed out. Now the values show as plain text with small grey labels and thin lines, empty values read "—", password boxes and edit tips are hidden, and pill buttons show only the picked option.
+- **Error pages** (404, 403, 500...) use a kit card with an icon for the error, a "Go back" button and a "Back to dashboard" button.
+- **Profile page** opens with a summary card: photo, name, email, role and two-factor status.
+- **Charts with no data** show a short "No data yet" note instead of an empty box.
+- **Empty states, banners and heading icons** use the same plain square tile everywhere. The decorative rings on banners are gone.
+- **Plugins:** HR (leave and attendance tiles), Blog (score panel), Backups (details rows), Finance, Security audit, Dashboards, Saved views, Meta leads, WhatsApp and MCP headings now use the kit's tiles and colours, so they also follow dark mode. The HR demo no longer fails to start on a Sunday or Monday.
+
 ## 2026-11-28 · tungsten-admin 0.1.16: page kit
 
 17 new UI blocks and 2 new widgets for whole pages: billing, profile, orders, pricing, chat and smart-device screens. We studied a popular dashboard template page by page (with a small crawl script in `promo/inspiration/crawl.py`) and built Tungsten's own versions in its flat, crisp style. Light, dark and phone all work. See them under **Settings → UI kit** in the demo ("Page kit" part).
