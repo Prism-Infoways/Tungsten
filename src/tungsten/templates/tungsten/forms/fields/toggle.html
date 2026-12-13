@@ -1,6 +1,7 @@
 <div class="grid gap-y-2" data-field="{{ v.path }}">
-  {% if v.show_label and not v.on_label %}<span class="tw-label">{{ v.label }}</span>{% endif %}
-  <label class="inline-flex items-center gap-x-3" x-data="{ on: {{ 'true' if v.state else 'false' }} }">
+  {# the switch sits beside its label and tip, like a settings row; with on/off words the label goes on top #}
+  {% if v.show_label and v.on_label %}<span class="tw-label">{{ v.label }}</span>{% endif %}
+  <label class="inline-flex {{ 'items-start' if v.helper_text and not v.on_label else 'items-center' }} gap-x-3" x-data="{ on: {{ 'true' if v.state else 'false' }} }">
     <input type="checkbox" id="{{ v.id }}" name="{{ v.path }}" value="1" class="peer sr-only" x-model="on"
            {% if v.state %}checked{% endif %} {% if v.disabled %}disabled{% endif %} {{ v.live }} {{ v.extra }}>
     <span class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors duration-200 ease-in-out
@@ -13,12 +14,12 @@
         {% if v.off_icon %}<span x-show="!on" {% if v.state %}x-cloak{% endif %} class="{{ 'text-gray-400' if v.off_color == 'gray' else colors.pick(colors.TEXT, v.off_color) }}">{{ icon(v.off_icon, 'h-3 w-3') }}</span>{% endif %}
       </span>
     </span>
-    <span class="text-sm font-medium text-gray-950 dark:text-white">
+    <span class="min-w-0 text-sm font-medium leading-6 text-gray-950 dark:text-white">
       {% if v.on_label %}<span x-text="on ? '{{ v.on_label }}' : '{{ v.off_label }}'">{{ v.on_label if v.state else v.off_label }}</span>
-      {% elif not v.show_label %}{{ v.label }}{% endif %}
+      {% else %}{{ v.label }}{% if v.helper_text %}<span class="block text-sm font-normal leading-5 text-gray-500 dark:text-gray-400">{{ v.helper_text }}</span>{% endif %}{% endif %}
     </span>
   </label>
   {% if v.disabled and v.state %}<input type="hidden" name="{{ v.path }}" value="1">{% endif %}
   {% for error in v.errors %}<p class="text-sm text-danger-600 dark:text-danger-400" data-error>{{ error }}</p>{% endfor %}
-  {% if v.helper_text %}<p class="text-sm text-gray-500 dark:text-gray-400">{{ v.helper_text }}</p>{% endif %}
+  {% if v.helper_text and v.on_label %}<p class="text-sm text-gray-500 dark:text-gray-400">{{ v.helper_text }}</p>{% endif %}
 </div>

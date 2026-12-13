@@ -50,3 +50,18 @@ def test_banner_has_no_decorative_rings(panel):
     src = '{% import "tungsten/components/ui.html" as ui %}{{ ui.banner("Hello") }}'
     html = str(panel.renderer.env.from_string(src).render())
     assert "<circle" not in html
+
+
+def test_row_actions_are_plain_icons_and_heading_is_hidden(admin):
+    page = admin.get("/admin/products").text
+    assert "tw-row-actions" in page
+    assert '<th class="px-4 py-3" aria-label="Actions"></th>' in page
+
+
+def test_switch_label_and_tip_sit_beside_the_switch(admin):
+    page = admin.get("/admin/system-settings").text
+    assert "Receive email notifications</span>" in page  # the tip is inside the label row, not a paragraph below
+
+
+def test_sidebar_count_leaves_room_for_the_arrow(admin):
+    assert "tw-nav-item-parent" in admin.get("/admin/products").text

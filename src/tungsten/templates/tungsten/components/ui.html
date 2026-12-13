@@ -164,7 +164,7 @@ tw-btn {{ sizes.get(size, sizes.md) }} {{ colors.pick(colors.BUTTON, color) }}
 {% set tag = 'a' if url else 'div' %}
 {% set description = description or (__('vs last month') if trend_value else none) %}
 {% set filled = variant in ('brand', 'dark') %}
-<{{ tag }} {% if url %}href="{{ url }}"{% endif %} class="{{ 'tw-card-brand' if variant == 'brand' else ('tw-card-dark relative overflow-hidden' if variant == 'dark' else 'tw-card') }} group relative block overflow-hidden p-5 {{ 'tw-card-hover' if url }}" data-tw-stat="{{ variant }}">
+<{{ tag }} {% if url %}href="{{ url }}"{% endif %} class="{{ 'tw-card-brand' if variant == 'brand' else ('tw-card-dark relative overflow-hidden' if variant == 'dark' else 'tw-card') }} group relative block min-w-0 overflow-hidden p-4 sm:p-5 {{ 'tw-card-hover' if url }}" data-tw-stat="{{ variant }}">
   <div class="relative flex items-center justify-between gap-3">
     <p class="truncate text-sm font-medium {{ 'text-white/80' if filled else 'text-gray-500 dark:text-gray-400' }}" title="{{ label }}">{{ label }}</p>
     {% if icon_name %}
@@ -172,16 +172,16 @@ tw-btn {{ sizes.get(size, sizes.md) }} {{ colors.pick(colors.BUTTON, color) }}
     {% endif %}
   </div>
   <div class="relative mt-2 flex flex-wrap items-center gap-x-2 gap-y-1">
-    <p class="whitespace-nowrap text-[1.75rem] font-semibold leading-9 tracking-[-0.02em] tabular-nums {{ 'text-white' if filled else 'text-gray-950 dark:text-white' }}">{{ value }}</p>
+    <p class="max-w-full truncate whitespace-nowrap text-[clamp(1.25rem,6vw,1.75rem)] font-semibold leading-9 tracking-[-0.02em] tabular-nums {{ 'text-white' if filled else 'text-gray-950 dark:text-white' }}">{{ value }}</p>
     {% if trend_value %}
     {% set c = trend_color or ('success' if trend_direction == 'up' else 'danger') %}
     <span class="tw-trend-pill {{ 'bg-white/20 text-white' if filled else colors.pick(colors.BADGE, c) }}">{{ icon('arrow-up' if trend_direction == 'up' else 'arrow-down', 'h-3 w-3') }}{{ trend_value }}</span>
     {% endif %}
   </div>
   {% if description or chart %}{# no empty footer row under the number (#142) #}
-  <div class="relative mt-3 flex min-h-[2.5rem] items-end justify-between gap-3">
+  <div class="relative mt-1 flex items-end justify-between gap-3 sm:mt-3 sm:min-h-[2.5rem]">
     {% if description %}<p class="line-clamp-2 min-w-0 flex-1 text-sm leading-snug {{ 'text-white/75' if filled else 'text-gray-500 dark:text-gray-400' }}" title="{{ description }}">{{ description }}</p>{% else %}<span></span>{% endif %}
-    {% if chart %}<div class="shrink-0 {{ '[&_path]:!stroke-white [&_stop]:![stop-color:white]' if filled }}">{{ sparkline(chart, trend_color or color, id) }}</div>{% endif %}
+    {% if chart %}<div class="shrink-0 max-sm:hidden {{ '[&_path]:!stroke-white [&_stop]:![stop-color:white]' if filled }}">{{ sparkline(chart, trend_color or color, id) }}</div>{% endif %}
   </div>
   {% endif %}
 </{{ tag }}>
