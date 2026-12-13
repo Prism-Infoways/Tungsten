@@ -282,3 +282,12 @@
   .tw-view .tw-card [data-field] [data-field], .tw-view .tw-card [data-field]:has([data-field]) { @apply border-0 pb-0; }
   .tw-view table [data-field], .tw-view .tw-card [data-field]:has(table) { @apply border-0 pb-0; }
 }
+
+/* Quieter details (2026-12-13): row actions are plain icon buttons, and a sidebar count leaves room for the open/close arrow. */
+@layer components {
+  .tw-row-actions :is(a, button)[class~="h-9"][class~="w-9"] {
+    @apply h-8 w-8 rounded-lg bg-transparent shadow-none ring-0 hover:bg-gray-950/[0.06] dark:bg-transparent dark:hover:bg-white/10;
+  }
+  .tw-nav-item-parent { padding-inline-end: 2.25rem; }
+  .tw-sidebar-collapsed .tw-nav-item-parent { padding-inline-end: 0; }
+}

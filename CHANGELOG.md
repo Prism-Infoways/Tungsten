@@ -11,6 +11,10 @@ Every screen was checked against the UI kit in light mode, dark mode and on a ph
 - **Profile page** opens with a summary card: photo, name, email, role and two-factor status.
 - **Charts with no data** show a short "No data yet" note instead of an empty box.
 - **Empty states, banners and heading icons** use the same plain square tile everywhere. The decorative rings on banners are gone.
+- **Calmer tables:** the row buttons (view, edit, more) are plain icons with no circle around them, and the "Actions" heading is hidden (screen readers still get it).
+- **Switches read like a settings row:** the label and its tip sit beside the switch, not above and below it.
+- **Phone:** number cards sit two in a row and are shorter; the grey shade at the left edge of the screen (the hidden menu's shadow) is gone.
+- **Sidebar:** a count next to a menu with sub-items no longer sits under the open/close arrow; the version chip beside the name is gone (it cut long names short; the version still shows at the bottom); in dark mode the sidebar has a thin edge.
 - **Plugins:** HR (leave and attendance tiles), Blog (score panel), Backups (details rows), Finance, Security audit, Dashboards, Saved views, Meta leads, WhatsApp and MCP headings now use the kit's tiles and colours, so they also follow dark mode. The HR demo no longer fails to start on a Sunday or Monday.
 
 ## 2026-11-28 · tungsten-admin 0.1.16: page kit

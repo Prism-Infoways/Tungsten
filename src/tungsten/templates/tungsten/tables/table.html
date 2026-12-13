@@ -248,7 +248,7 @@
               {% else %}<span class="whitespace-nowrap">{{ c.get_label() }}</span>{% endif %}
             </th>
             {% endfor %}
-            {% if row_actions %}<th class="px-4 py-3 text-end text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">{{ __('Actions') }}</th>{% endif %}
+            {% if row_actions %}<th class="px-4 py-3" aria-label="{{ __('Actions') }}"></th>{% endif %}
           </tr>
           {% if individual_search %}
           {# per-column search boxes: searchable(is_individual=True) #}
@@ -301,7 +301,7 @@
             </td>
             {% endfor %}
             {% if row_actions %}
-            <td class="px-4 py-3 {{ 'max-md:block max-md:px-3 max-md:py-2' if stacked }}"><div class="flex items-center justify-end gap-2">
+            <td class="px-4 py-3 {{ 'max-md:block max-md:px-3 max-md:py-2' if stacked }}"><div class="tw-row-actions flex items-center justify-end gap-1">
               {% for a in row_actions %}{{ a.render(ctx, host, row.record, style=(None if a._style else ('icon' if a._icon else 'link')), table_id=table.id) }}{% endfor %}
             </div></td>
             {% endif %}

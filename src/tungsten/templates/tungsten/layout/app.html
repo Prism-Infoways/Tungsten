@@ -4,12 +4,11 @@
 <div class="min-h-full" x-data="{ sidebar: false }"{% if panel.global_search_enabled %} @keydown.window.prevent.ctrl.k="$dispatch('tw-open-search')" @keydown.window.prevent.meta.k="$dispatch('tw-open-search')"{% endif %}>
   {# ------------------------------------------------------------ sidebar #}
   <div x-show="sidebar" x-cloak class="fixed inset-0 z-40 bg-gray-950/50 lg:hidden" @click="sidebar = false"></div>
-  <aside class="tw-sb-aside fixed inset-y-0 start-0 z-50 flex w-64 -translate-x-full max-lg:rtl:translate-x-full flex-col overflow-hidden bg-sidebar-950 text-sidebar-300 shadow-2xl shadow-gray-950/20 transition-transform duration-200 lg:inset-y-3 lg:start-3 lg:rounded-[1.25rem] {{ 'lg:hidden' if panel.top_navigation else 'lg:translate-x-0' }}"
-         :class="sidebar && '!translate-x-0'">
+  <aside class="tw-sb-aside fixed inset-y-0 start-0 z-50 flex w-64 -translate-x-full max-lg:rtl:translate-x-full flex-col overflow-hidden bg-sidebar-950 text-sidebar-300 shadow-gray-950/20 transition-transform lg:shadow-2xl dark:ring-1 dark:ring-white/[0.08] duration-200 lg:inset-y-3 lg:start-3 lg:rounded-[1.25rem] {{ 'lg:hidden' if panel.top_navigation else 'lg:translate-x-0' }}"
+         :class="sidebar && '!translate-x-0 shadow-2xl'">
     {# warm glow at the bottom of the sidebar #}
     <div class="relative flex h-20 shrink-0 items-center justify-between gap-2 px-5">
       <a href="{{ panel.url() }}" class="tw-sb-brand flex min-w-0 items-center gap-2.5">{% include "tungsten/components/brand.html" %}</a>
-      {% if not panel.brand_logo %}<span class="tw-sb-label me-auto shrink-0 rounded-full bg-white/5 px-2 py-0.5 text-[11px] font-medium text-sidebar-400 ring-1 ring-inset ring-white/10">v{{ version }}</span>{% endif %}
       <button type="button" class="tw-icon-btn text-sidebar-400 hover:text-white lg:hidden" @click="sidebar = false" aria-label="{{ __('Close menu') }}">{{ icon('x', 'h-5 w-5') }}</button>
     </div>
     {% if tenants or tenant_menu %}
@@ -41,7 +40,7 @@
           <li x-data="{ expanded: {{ 'true' if item.expanded else 'false' }} }">
             <div class="relative flex items-center">
               <a href="{{ item.url }}" {% if item.new_tab %}target="_blank"{% endif %}
-                 class="tw-nav-item flex-1 {{ 'tw-nav-item-active' if item.active }}" {% if item.active %}aria-current="page"{% endif %} title="{{ __(item.label) }}">
+                 class="tw-nav-item flex-1 {{ 'tw-nav-item-active' if item.active }}{{ ' tw-nav-item-parent' if item.children }}" {% if item.active %}aria-current="page"{% endif %} title="{{ __(item.label) }}">
                 {{ icon(item.current_icon, 'h-5 w-5 shrink-0') }}<span class="tw-sb-label flex-1 truncate">{{ __(item.label) }}</span>
                 {% if item.badge is not none and item.badge != '' %}<span class="tw-sb-label contents">{{ ui.count_pill(item.badge, item.badge_color, item.badge_tooltip) }}</span>
                 {% elif item.active and not item.children %}<span class="tw-sb-label text-primary-400 rtl:rotate-180">{{ icon('chevron-right', 'h-4 w-4') }}</span>{% endif %}
