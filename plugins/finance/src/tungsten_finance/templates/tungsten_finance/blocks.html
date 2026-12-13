@@ -14,7 +14,7 @@
 <section class="tw-card overflow-hidden" style="min-width:0{% if b.wide %};grid-column:1/-1{% endif %}">
   {% if b.title %}
   <header class="flex items-center gap-x-3 px-6 py-5">
-    {% if b.icon %}<span class="tw-icon-tile h-10 w-10 bg-primary-50 text-primary-600 dark:bg-primary-400/10 dark:text-primary-400">{{ icon(b.icon, 'h-5 w-5') }}</span>{% endif %}
+    {% if b.icon %}<span class="tw-icon-tile tw-icon-tile-plain h-9 w-9 text-primary-600 dark:text-primary-400">{{ icon(b.icon, 'h-5 w-5') }}</span>{% endif %}
     <h3 class="min-w-0 text-base font-semibold tracking-tight text-gray-950 dark:text-white">{{ __(b.title) }}</h3>
     {% if b.link %}<a href="{{ b.link.url }}" class="shrink-0 text-sm font-medium text-primary-600 dark:text-primary-400" style="margin-inline-start:auto;text-decoration:none">{{ __(b.link.label) }}</a>{% endif %}
   </header>

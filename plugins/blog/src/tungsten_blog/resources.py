@@ -71,11 +71,11 @@ def score_panel(get: Any, ctx: Any = None) -> Markup:
     for section in report.sections:
         color = _grade_color(section.score)
         out.append(
-            '<details style="border:1px solid rgba(127,127,127,.25);border-radius:10px;padding:10px 12px">'
+            '<details class="tw-well p-3">'
             '<summary style="cursor:pointer;display:flex;align-items:center;gap:10px;list-style:none">'
             f'<strong style="min-width:42px">{escape(section.title)}</strong>'
-            '<span style="flex:1;height:8px;border-radius:99px;background:rgba(127,127,127,.2);overflow:hidden">'
-            f'<span style="display:block;height:100%;width:{section.score}%;background:{color}"></span></span>'
+            '<span class="tw-track" style="flex:1;background:rgba(127,127,127,.2)">'
+            f'<span class="tw-track-bar" style="width:{section.score}%;background:{color}"></span></span>'
             f'<span style="font-weight:600;color:{color};min-width:34px;text-align:right">{section.score}</span>'
             '</summary><ul style="margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:13px">')
         for check in sorted(section.checks, key=lambda c: c.ok):

@@ -95,7 +95,10 @@ def seed() -> None:
         while start.weekday() >= 5:
             start += dt.timedelta(days=1)
         request_leave(db, staff[1], 1, start, start + dt.timedelta(days=1), reason="Sister's wedding")
-        approved = request_leave(db, staff[4], 2, dt.date.today() - dt.timedelta(days=1), reason="Fever")
+        sick = dt.date.today() - dt.timedelta(days=1)
+        while sick.weekday() >= 5:  # a weekend day needs no leave, so step back to a working day
+            sick -= dt.timedelta(days=1)
+        approved = request_leave(db, staff[4], 2, sick, reason="Fever")
         approve_leave(db, approved, user_id="1")
         db.commit()
 

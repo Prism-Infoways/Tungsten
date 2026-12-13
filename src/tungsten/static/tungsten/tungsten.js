@@ -561,7 +561,22 @@ window.twT = function (text) { return (window.twLang && window.twLang[text]) || 
     el.firstChild.setAttribute("class", "h-44 w-44");
   }
 
+  // view pages: empty values read "—" instead of a blank line or "Select an option"
+  function initView(root) {
+    var forms = root.matches && root.matches(".tw-view") ? [root] : root.querySelectorAll(".tw-view");
+    Array.prototype.forEach.call(forms, function (form) {
+      form.querySelectorAll("input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), textarea").forEach(function (el) {
+        if (!el.value) el.setAttribute("placeholder", "\u2014");
+      });
+      form.querySelectorAll("select").forEach(function (el) {
+        if (el.hasAttribute("data-tw-select")) el.setAttribute("data-placeholder", "\u2014");
+        Array.prototype.forEach.call(el.options, function (o) { if (o.value === "") o.text = "\u2014"; });
+      });
+    });
+  }
+
   function init(root) {
+    initView(root);
     withLib(root, "[data-tw-qr]", "qr", initQr);
     withLib(root, "tbody[data-tw-sortable]", "sortable", initSortable);
     withLib(root, "canvas[data-tw-chart]", "chart", initChart);

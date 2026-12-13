@@ -6,7 +6,7 @@
 <div class="rounded-xl bg-white p-6 text-sm text-gray-600 shadow-sm ring-1 ring-gray-950/5 dark:bg-gray-900 dark:text-gray-300 dark:ring-white/10">
   {% if pending %}
   <div class="flex items-center gap-x-3">
-    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full {{ colors.pick(colors.SOFT_ICON, 'primary') }}">{{ icon('bot', 'h-5 w-5') }}</span>
+    <span class="tw-icon-tile tw-icon-tile-plain h-10 w-10 {{ colors.pick(colors.TEXT, 'primary') }}">{{ icon('bot', 'h-5 w-5') }}</span>
     <div>
       <p class="text-base {{ b }}">{{ pending.client_name }}</p>
       <p class="text-xs text-gray-500 dark:text-gray-400">{{ host }}</p>

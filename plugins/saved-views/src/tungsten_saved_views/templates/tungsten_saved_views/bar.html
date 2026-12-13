@@ -91,7 +91,7 @@
       <input type="hidden" name="query" value="">
       <button type="button" class="absolute end-3 top-3 tw-icon-btn text-gray-400" @click="saving = false" aria-label="{{ __('Close') }}">{{ icon('x', 'h-5 w-5') }}</button>
       <div class="flex items-start gap-x-4 border-b border-gray-100 px-6 py-4 pe-12 dark:border-white/10">
-        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full {{ colors.pick(colors.SOFT_ICON, 'primary') }}">{{ icon('bookmark', 'h-5 w-5') }}</span>
+        <span class="tw-icon-tile tw-icon-tile-plain h-10 w-10 {{ colors.pick(colors.TEXT, 'primary') }}">{{ icon('bookmark', 'h-5 w-5') }}</span>
         <div>
           <h2 class="text-lg font-semibold text-gray-950 dark:text-white">{{ __('Save this view') }}</h2>
           <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ __('Keeps the filters, search, sort, tab and columns you see now as a tab above the table.') }}</p>

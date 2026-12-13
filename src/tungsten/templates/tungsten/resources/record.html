@@ -18,7 +18,7 @@
 </div>
 {% endif %}
 
-<form id="tw-record-form-el" {% if editable %}data-tw-unsaved hx-post="{{ ctx.request.url.path }}" hx-target="#{{ form.id }}" hx-swap="outerHTML"{% else %}onsubmit="return false"{% endif %} class="grid gap-6">
+<form id="tw-record-form-el" {% if editable %}data-tw-unsaved hx-post="{{ ctx.request.url.path }}" hx-target="#{{ form.id }}" hx-swap="outerHTML"{% else %}onsubmit="return false"{% endif %} class="grid gap-6{{ ' tw-view' if operation == 'view' }}">
   {{ form.render() }}
   {% if editable and not form.has_wizard %}
   <div class="flex flex-wrap items-center gap-3">

@@ -139,7 +139,7 @@
     {% set placed = e.widget is not none and e.key in v.placed %}
     <div class="tw-card flex flex-col gap-3 p-4" {% if not e.widget %}x-data="{ open: false }"{% endif %}>
       <div class="flex min-w-0 items-start gap-3">
-        <span class="tw-icon-tile h-9 w-9 shrink-0 {{ colors.pick(colors.SOFT_ICON, 'primary') }}">{{ icon(e.icon or 'layout-dashboard', 'h-4 w-4') }}</span>
+        <span class="tw-icon-tile h-9 w-9 shrink-0 tw-icon-tile-plain {{ colors.pick(colors.TEXT, 'primary') }}">{{ icon(e.icon or 'layout-dashboard', 'h-4 w-4') }}</span>
         <div class="min-w-0">
           <p class="truncate text-sm font-semibold text-gray-950 dark:text-white">{{ e.label }}</p>
           {% if e.description %}<p class="line-clamp-2 text-xs text-gray-500 dark:text-gray-400">{{ e.description }}</p>{% endif %}

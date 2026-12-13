@@ -1,7 +1,7 @@
 {% import "tungsten/components/ui.html" as ui %}
 <section class="tw-card">
   <header class="flex items-center gap-x-3 px-6 py-4">
-    <span class="tw-icon-tile h-9 w-9 {{ colors.pick(colors.SOFT_ICON, 'success') }}">{{ icon('message-circle', 'h-5 w-5') }}</span>
+    <span class="tw-icon-tile h-9 w-9 tw-icon-tile-plain {{ colors.pick(colors.TEXT, 'success') }}">{{ icon('message-circle', 'h-5 w-5') }}</span>
     <div class="flex-1">
       <h3 class="text-base font-semibold text-gray-950 dark:text-white">{{ channel_label }}</h3>
       <p class="text-sm text-gray-500 dark:text-gray-400">{{ channel_text }}</p>

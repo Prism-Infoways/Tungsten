@@ -188,6 +188,8 @@ class ChartWidget(Widget):
             "active_filter": active,
             "legend": legend,
             "center": data.get("center"),
+            # nothing to draw: the card shows a short "no data" note instead of a blank box
+            "empty": not any(ds.get("data") for ds in data.get("datasets", [])),
         }
 
 

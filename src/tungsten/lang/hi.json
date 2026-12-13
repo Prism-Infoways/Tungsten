@@ -589,5 +589,11 @@
   "Rate": "दर",
   "Card ending in": "कार्ड के आखिरी अंक",
   "Pending": "बाकी",
-  "Amount": "राशि"
+  "Amount": "राशि",
+  "2FA off": "2FA बंद",
+  "2FA on": "2FA चालू",
+  "Error": "त्रुटि",
+  "Go back": "वापस जाएं",
+  "No data yet": "अभी कोई डेटा नहीं",
+  "Numbers will show here once there is something to count.": "जब गिनने के लिए कुछ होगा, तो आंकड़े यहां दिखेंगे।"
 }

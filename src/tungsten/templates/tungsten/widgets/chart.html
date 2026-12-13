@@ -9,6 +9,9 @@
     </select>
     {% endif %}
   </header>
+  {% if empty %}
+  <div class="flex flex-1 items-center justify-center" style="min-height: {{ w.max_height }}">{{ ui.empty_state(__('No data yet'), __('Numbers will show here once there is something to count.'), 'chart-no-axes-column') }}</div>
+  {% else %}
   <div class="flex flex-1 flex-col {{ 'items-center gap-6' ~ (' 2xl:flex-row' if w.column_span != 1 else '') if legend }}">
     {# the canvas is absolutely placed so the chart can grow to fill a taller card without a resize loop #}
     <div class="relative w-full {{ 'flex-1' if not legend }}" style="{{ 'min-height' if not legend else 'height' }}: {{ w.max_height }}">
@@ -32,4 +35,5 @@
     </ul>
     {% endif %}
   </div>
+  {% endif %}
 </section>
